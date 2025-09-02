@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import TodoItem from './TodoItem';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faListCheck, faPlus } from '@fortawesome/free-solid-svg-icons';
@@ -11,6 +11,17 @@ const TodoList = () => {
 
     const [newTaskText, setNewTaskText] = useState('');
     const [showModal, setShowModal] = useState(false);
+
+    useEffect(() => {
+        const storedTask = localStorage.getItem("tasks");
+        if(storedTask){
+            setTasks(JSON.parse(storedTask));
+        }
+    }, []);
+
+    useEffect(() => {
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+    }, [tasks]);
 
     const addTask = (text) => {
         if (!text.trim()) return;
